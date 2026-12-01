@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearsight — distance vision screening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611270024">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" id="brand" title="">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <ellipse class="lid" cx="20" cy="20" rx="18" ry="11.5" fill="none"
+        stroke="currentColor" stroke-width="2.4"/>
+      <g class="iris">
+        <circle cx="20" cy="20" r="7.6" fill="none" stroke="currentColor"
+          stroke-width="5.4" stroke-dasharray="42.2 5.5" stroke-dashoffset="-2.75"/>
+      </g>
+      <circle class="spark" cx="25" cy="15.5" r="1.5" fill="currentColor" opacity=".7"/>
+    </svg>
+    <span>Clearsight</span>
+  </div>
+  <ol class="stepper" id="stepper">
+    <li data-step="setup"><i></i><b data-i18n="s.1"></b></li>
+    <li data-step="howto"><i></i><b data-i18n="s.2"></b></li>
+    <li data-step="ready"><i></i><b data-i18n="s.3"></b></li>
+    <li data-step="position"><i></i><b data-i18n="s.4"></b></li>
+    <li data-step="test"><i></i><b data-i18n="s.5"></b></li>
+    <li data-step="result"><i></i><b data-i18n="s.6"></b></li>
+  </ol>
+  <div class="barright">
+    <button id="themeBtn" class="themebtn" type="button" aria-label="Theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path
+        d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="displaytag" id="displayTag"></span>
+    <label class="langsel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"
+        fill="none" stroke="currentColor" stroke-width="1.8"/><path
+        d="M3 12h18M12 3a16 16 0 0 1 0 18a16 16 0 0 1 0-18" fill="none"
+        stroke="currentColor" stroke-width="1.8"/></svg>
+      <select id="langSel" aria-label="Language"></select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════ 0 · WELCOME ═══════════ -->
+<section id="attract" class="screen on">
+  <div class="attract">
+    <div class="attract-art" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <ellipse class="lid" cx="20" cy="20" rx="18" ry="11.5" fill="none"
+          stroke="currentColor" stroke-width="2.4"/>
+        <g class="iris">
+          <circle cx="20" cy="20" r="7.6" fill="none" stroke="currentColor"
+            stroke-width="5.4" stroke-dasharray="42.2 5.5" stroke-dashoffset="-2.75"/>
+        </g>
+        <circle class="spark" cx="25" cy="15.5" r="1.5" fill="currentColor" opacity=".7"/>
+      </svg>
+    </div>
+    <h1 data-i18n="a.h1"></h1>
+    <p class="lede" data-i18n="a.p"></p>
+    <button id="beginNow" class="huge" data-i18n="a.go"></button>
+    <div class="langrow" id="langRow" role="group" aria-label="Language"></div>
+    <p class="fine" data-i18n="a.fine"></p>
+  </div>
+</section>
+
+<!-- ═══════════ 1 · CHART ═══════════ -->
+<section id="setup" class="screen">
+  <div class="head center">
+    <button class="back" data-back="attract" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"/></svg><span data-i18n="n.back"></span></button>
+    <h1 data-i18n="c.h1"></h1>
+  </div>
+
+  <div class="choices" id="choices">
+    <button class="choice selected" data-chart="landolt" type="button">
+      <span class="choice-art chart-glyph" data-face="landolt" aria-hidden="true">E</span>
+      <strong data-i18n="c.1"></strong>
+      <em data-i18n="c.1h"></em>
+      <small data-i18n="c.1n"></small>
+    </button>
+    <button class="choice" data-chart="tumbling" type="button">
+      <span class="choice-art chart-glyph" data-face="tumbling" aria-hidden="true">B</span>
+      <strong data-i18n="c.2"></strong>
+      <em data-i18n="c.2h"></em>
+      <small data-i18n="c.2n"></small>
+    </button>
+    <button class="choice" data-chart="snellen" type="button">
+      <span class="choice-art chart-glyph" data-face="snellen" aria-hidden="true">F</span>
+      <strong data-i18n="c.3"></strong>
+      <em data-i18n="c.3h"></em>
+      <small id="fontNote" data-i18n="c.3n"></small>
+    </button>
+  </div>
+
+  <div class="cta"><button id="go" class="huge" data-i18n="n.next"></button></div>
+  <p id="setupErr" class="err"></p>
+</section>
+
+<!-- ═══════════ 2 · HOW IT WORKS ═══════════ -->
+<section id="howto" class="screen">
+  <div class="head center">
+    <button class="back" data-back="setup" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"/></svg><span data-i18n="n.back"></span></button>
+  </div>
+  <div class="demos" id="demos"></div>
+  <div class="cta">
+    <button id="toReady" class="huge" data-i18n="n.next"></button>
+  </div>
+</section>
+
+<!-- ═══════════ 3 · GET READY ═══════════ -->
+<section id="ready" class="screen">
+  <div class="head">
+    <button class="back" data-back="howto" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"/></svg><span data-i18n="n.back"></span></button>
+    <h1 data-i18n="r.h1"></h1>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="card accentbar grow loud">
+        <div class="instr">
+          <img class="instr-img" src="Images/glasses-off.jpg"
+               onerror="this.src='Images/noglasses.jpg';this.classList.add('fallback')"
+               alt="">
+          <div>
+            
+            <p class="last" data-i18n="r.p"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="camshell" id="readyShell">
+        <div class="cam">
+          <video id="vid0" autoplay playsinline muted></video>
+          <canvas id="ov0"></canvas>
+          <div class="scanline"></div>
+        </div>
+        <span class="camtag" id="camtag0">starting camera…</span>
+      </div>
+      <div class="gostrip" id="gostrip">
+        <div class="ringwrap big">
+          <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="ring-bg" cx="40" cy="40" r="36"/>
+            <circle class="ring-fg" id="ringFg0" cx="40" cy="40" r="36"/>
+          </svg>
+          <div class="gicon" id="gicon0">
+            <img class="gophoto" src="Images/gestures/thumb-up.png" alt="">
+          </div>
+        </div>
+        <div>
+          <div class="glabel big" data-i18n="r.go"></div>
+          <div class="ghint" id="ghint0" data-i18n="r.hold"></div>
+        </div>
+      </div>
+      <p id="setupErr2" class="err"></p>
+      <p class="keys">No camera? Press <kbd>Enter</kbd> to continue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 4 · DISTANCE ═══════════ -->
+<section id="position" class="screen">
+  <div class="head">
+    <button class="back" data-back="ready" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"/></svg><span data-i18n="n.back"></span></button>
+    <h1 data-i18n="d.h1"></h1>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="camshell" id="camshell">
+        <div class="cam">
+          <video id="vid" autoplay playsinline muted></video>
+          <canvas id="ov"></canvas>
+          <div class="scanline" id="scanline"></div>
+        </div>
+        <span class="camtag" id="camtag">searching</span>
+      </div>
+    </div>
+    <div class="col middle">
+      <div class="readout">
+        <div class="dist"><span id="distNum">—</span><small>cm</small></div>
+        <div class="scale">
+          <div class="track">
+            <div class="band" id="band"></div>
+            <div class="needle" id="needle"></div>
+          </div>
+          <div class="ticks" id="ticks"></div>
+          <div class="bandlabel" id="bandLabel"></div>
+        </div>
+        <div class="countdown" id="countdown"><span id="countNum"></span>
+          <small data-i18n="d.hold"></small></div>
+        <div class="guide" id="guide"><span class="chip">Looking for your face…</span></div>
+        <p class="resnote" id="resnote"></p>
+        <button id="begin" class="huge" disabled data-i18n="d.go"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 5 · TEST ═══════════ -->
+<section id="test" class="screen">
+  <div class="statusbar">
+    <button class="back" data-back="position" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round"/></svg><span data-i18n="n.back"></span></button>
+    <div class="lines" id="lines"></div>
+    <span id="distWatch" class="chip">— cm</span>
+  </div>
+
+  <div class="testgrid">
+    <aside class="keycol">
+      <div class="keycard">
+        <div class="gkey" id="gkey"></div>
+        <p class="keynote" data-i18n="u.lower"></p>
+      </div>
+    </aside>
+
+    <div class="stage" id="stage"></div>
+
+    <aside class="side">
+      <div class="camshell small">
+        <div class="cam">
+          <video id="vid2" autoplay playsinline muted></video>
+          <canvas id="ov2"></canvas>
+        </div>
+        <span class="camtag" id="camtag2">show your hand</span>
+      </div>
+      <div class="gbox" id="gbox">
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="ring-bg" cx="40" cy="40" r="34"/>
+            <circle class="ring-fg" id="ringFg" cx="40" cy="40" r="34"/>
+          </svg>
+          <div class="gicon" id="gicon"></div>
+        </div>
+        <div class="glabel" id="glabel">Waiting</div>
+        <div class="ghint" id="ghint">Show your hand</div>
+      </div>
+      <div class="trialdots" id="trialdots"></div>
+    </aside>
+
+    <aside class="skipcol2"><div id="gkeySkip"></div></aside>
+  </div>
+
+  <p class="keys" id="keyhint"></p>
+</section>
+
+<!-- ═══════════ 6 · RESULT ═══════════ -->
+<section id="result" class="screen">
+  <div class="cols">
+    <div class="col">
+      <div class="card verdictcard grow" id="verdictCard">
+        <span class="eyebrow" id="verdictTag"></span>
+        <div class="verdict" id="verdict"></div>
+        <p id="verdictBody"></p>
+        <div class="acuityscale" id="acuityScale"></div>
+        <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card grow scrollable">
+        <h2 data-i18n="r.h3"></h2>
+        <table id="log"></table>
+        <p class="note" data-i18n="r.note"></p>
+        <div class="resbtns">
+          <button id="printBtn" class="huge ghost" data-i18n="r.print"></button>
+          <button onclick="location.reload()" class="huge" data-i18n="n.again"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ hidden settings ═══════════ -->
+<aside id="admin" class="admin">
+  <div class="admin-in">
+    <div class="admin-head">
+      <h2>Settings</h2>
+      <button id="adminClose" class="ghost">Close</button>
+    </div>
+    <p class="hint">Hidden from visitors. Three taps on the logo, or the
+    <kbd>A</kbd> key, opens this.</p>
+
+    <h3>Display scale</h3>
+    <div class="detected" id="detected"></div>
+    <div class="ruler"><div class="rulerbar" id="rulerBar"></div><span>10 cm</span></div>
+    <input id="tune" type="range" min="60" max="160" value="100" step="1">
+    <p class="hint">Hold a ruler against the bar. If it is not 10 cm, correct it
+    here — every optotype on every screen is scaled from this one number.</p>
+
+    <h3>Test</h3>
+    <div class="row tight">
+      <div class="field">
+        <label for="target">Test distance <span>cm</span></label>
+        <input id="target" type="number" value="60" min="30" max="400" step="5">
+      </div>
+      <div class="field">
+        <label for="birth">Year of birth <span>optional</span></label>
+        <input id="birth" type="number" value="2000" min="1920" max="2026" step="1">
+      </div>
+    </div>
+    <div class="field">
+      <label for="diag">Screen diagonal <span>inches, fallback</span></label>
+      <input id="diag" type="number" value="15.6" min="4" max="80" step="0.1">
+    </div>
+
+    <h3>Camera</h3>
+    <div class="row tight">
+      <div class="field">
+        <label for="focal">Focal length <span>pixels</span></label>
+        <input id="focal" type="number" step="1">
+      </div>
+      <div class="field">
+        <label for="known">Real distance now <span>cm</span></label>
+        <input id="known" type="number" placeholder="use a tape" step="1">
+      </div>
+    </div>
+    <button id="calib" class="ghost">Calibrate from this measurement</button>
+  </div>
+</aside>
+
+</main>
+
+<!-- ═══════════ printable report ═══════════ -->
+<section id="report" aria-hidden="true">
+  <img id="slipImg" class="slipimg" alt="">
+  <div class="brandrow">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <ellipse cx="20" cy="20" rx="18" ry="11.5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="20" cy="20" r="7.6" fill="none" stroke="currentColor"
+        stroke-width="5.4" stroke-dasharray="42.2 5.5" stroke-dashoffset="-2.75"/>
+    </svg>
+    <span>Clearsight</span>
+    <em id="rWhen"></em>
+  </div>
+
+  <p class="rhello" data-i18n="rp.hello"></p>
+  <h1 class="rverdict" id="rVerdict"></h1>
+  <p class="rsub" id="rSub"></p>
+  <div class="rscore"><b id="rAcuity"></b><i data-i18n="rp.yours"></i></div>
+
+  <div class="rladhead">
+    <h2 data-i18n="tl.h"></h2>
+  </div>
+  <div class="rladder" id="rTimeline"></div>
+
+  <div class="rnote strong">
+    <h3 data-i18n="rp.what"></h3>
+    <p id="rMeans"></p>
+  </div>
+  <div class="rnote">
+    <h3 id="rNextH"></h3>
+    <p id="rNext"></p>
+  </div>
+
+  <div class="rfacts" id="rFacts"></div>
+
+  <div class="rfoot">
+    <img src="Images/qr.png" alt="">
+    <div class="rft">
+      <span class="rcredit" data-i18n="rp.by"></span>
+      <b>Rahul Kharel</b>
+      <p data-i18n="rp.who"></p>
+    </div>
+  </div>
+
+  <p class="rdisclaim" data-i18n="rp.sub"></p>
+</section>
+
+
+<script type="module" src="app.js?v=202611270024"></script>
+</body>
+</html>

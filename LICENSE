@@ -1,0 +1,59 @@
+Copyright (c) 2026 Rahul Kharel. All rights reserved.
+
+
+CLEARSIGHT
+
+Clearsight is the original work of Rahul Kharel, produced as part of a
+master's thesis in Information Design and Data Visualization at
+Northeastern University, Vancouver.
+
+
+TERMS
+
+This repository is published so that the work can be viewed, run and
+assessed. It is NOT open source, and no licence to reuse it is granted.
+
+You MAY:
+
+  - view the source
+  - run the hosted tool for your own personal use
+  - cite or reference the project, with attribution to the author
+  - quote short extracts for academic review, criticism or teaching,
+    with attribution
+
+You MAY NOT, without prior written permission from the author:
+
+  - copy, reproduce or redistribute this work or any substantial part
+    of it
+  - modify it, or create derivative works from it
+  - publish it, host it, or deploy your own copy of it
+  - use it, or any part of it, commercially
+  - present it, in whole or in part, as your own work
+
+
+THIRD-PARTY MATERIAL
+
+Some components are not the author's work and carry their own terms,
+which take precedence for those components:
+
+  - the optotype typefaces in fonts/ are released under the SIL Open
+    Font Licence; see fonts/README.txt
+  - MediaPipe, loaded at runtime from Google, is licensed by Google
+  - Poppins, loaded at runtime from Google Fonts, is under the SIL
+    Open Font Licence
+
+Nothing in this notice extends or restricts those licences.
+
+
+NO WARRANTY
+
+This software is provided "as is", without warranty of any kind. It is a
+screening aid and not a medical device. It does not diagnose any
+condition. The author accepts no liability for any claim, damage or other
+liability arising from its use.
+
+
+PERMISSIONS
+
+To request permission for any use not granted above, contact the author
+through the link in README.md.
